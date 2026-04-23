@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TikTok Scroll Clone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: black;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* LOGIN */
+    #login {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: black;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+    }
+
+    /* APP */
+    #app {
+      display: none;
+    }
+
+    /* SCROLL FEED */
+    .feed {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+
+    .video {
+      height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      border-bottom: 1px solid #333;
+    }
+
+    .box {
+      width: 80%;
+      height: 300px;
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+    }
+
+    .actions button {
+      margin: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>🔐 Login</h2>
+  <input id="user" placeholder="Username">
+  <button onclick="login()">Enter</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="feed">
+
+  <div class="video">
+    <div class="box">🎥 Video 1</div>
+    <div class="actions">
+      <button onclick="like(this)">👍 0</button>
+      <button onclick="comment()">💬</button>
+      <button onclick="share()">🔗</button>
+    </div>
+  </div>
+
+  <div class="video">
+    <div class="box">🎥 Video 2</div>
+    <div class="actions">
+      <button onclick="like(this)">👍 0</button>
+      <button onclick="comment()">💬</button>
+      <button onclick="share()">🔗</button>
+    </div>
+  </div>
+
+  <div class="video">
+    <div class="box">🎥 Video 3</div>
+    <div class="actions">
+      <button onclick="like(this)">👍 0</button>
+      <button onclick="comment()">💬</button>
+      <button onclick="share()">🔗</button>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function login(){
+  let u = document.getElementById("user").value;
+  if(u !== ""){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("app").style.display = "block";
+  }
+}
+
+/* LIKE */
+function like(btn){
+  let n = btn.innerHTML.match(/\d+/)[0];
+  n++;
+  btn.innerHTML = "👍 " + n;
+}
+
+/* COMMENT */
+function comment(){
+  let c = prompt("Comment:");
+  if(c) alert("💬 " + c);
+}
+
+/* SHARE */
+function share(){
+  alert("🔗 Shared!");
+}
+
+</script>
+
+</body>
+</html>
